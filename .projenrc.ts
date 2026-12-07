@@ -1,5 +1,5 @@
 import { awscdk } from 'projen';
-import { PullRequestLintTrigger } from 'projen/lib/github';
+import { GithubCredentials, PullRequestLintTrigger } from 'projen/lib/github';
 import { TrailingComma, Transform } from 'projen/lib/javascript';
 const project = new awscdk.AwsCdkConstructLibrary({
   author: 'go-to-k',
@@ -7,6 +7,7 @@ const project = new awscdk.AwsCdkConstructLibrary({
   majorVersion: 1,
   cdkVersion: '2.82.0',
   defaultReleaseBranch: 'main',
+  projenCredentials: GithubCredentials.fromApp(),
   // projen >= 0.104 passes a user tsconfig.json to jsii, which jsii 5.0 cannot use
   jsiiVersion: '~5.9.0',
   name: 'elb-other-5xx-alarm',
